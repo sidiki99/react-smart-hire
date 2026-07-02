@@ -13,7 +13,8 @@ export default function Header() {
   { name: "Dashboard", path: "/" },
   { name: "Profile", path: "/profile" },
   { name: "Jobs", path: "/jobs" },
-  { name: "Applications", path: "/applications" },
+   { name: "Add Jobs", path: "/AddJobs" },
+  { name: " My Applications", path: "/applications" },
    { name: "Logout", path: "/logout" },
 ];
 
