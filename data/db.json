@@ -1,17 +1,46 @@
 {
   "users": [
     {
-      "id": 1,
-      "name": "Franklin Jr",
-      "role": "UI / UX Designer",
-      "location": "Medan, Sumatera Utara - ID",
+      "name": "Jack",
+      "email": "jack@example.com",
+      "password": "qwerty",
+      "role": "Admin",
+      "location": "Lodhran ",
       "skills": [
-        "Figma",
-        "Adobe XD",
-        "Wireframing",
-        "User Research",
-        "Prototyping"
-      ]
+        "Node js",
+        "Express",
+        "Mongo",
+        "REST API"
+      ],
+      "id": 3
+    },
+    {
+      "name": "zahra",
+      "email": "zahra@example.com",
+      "password": "zahra@123",
+      "role": "Backend Developer",
+      "location": "Multan",
+      "skills": [
+        "Node js",
+        "Express",
+        "Mongo",
+        "REST API",
+        "React js"
+      ],
+      "id": 4
+    },
+    {
+      "name": "Abdullah Siddiqui",
+      "email": "msiddiqui99@gmail.com",
+      "password": "Abdullah",
+      "role": "Data Scientist",
+      "location": "Multan",
+      "skills": [
+        "Sql",
+        "Data Analysin",
+        "Logic Designing"
+      ],
+      "id": 5
     }
   ],
   "jobs": [
@@ -160,6 +189,61 @@
       "description": "hi",
       "status": "Active",
       "id": 6
+    },
+    {
+      "companyName": "Softi softs",
+      "position": "FullStack Developer",
+      "category": "Developer",
+      "jobType": "Part Time",
+      "vacancy": "",
+      "experience": "1 yr",
+      "postedDate": "2026-06-09",
+      "lastDate": "2026-06-26",
+      "salaryFrom": "333",
+      "salaryTo": "444",
+      "city": "Georgia",
+      "state": "USA",
+      "skills": [
+        "Node js ",
+        "Express ",
+        "Mongo",
+        "REST API",
+        "React js"
+      ],
+      "education": "16",
+      "description": "A dedicated persolnality",
+      "status": "Active",
+      "id": 7
+    },
+    {
+      "companyName": "",
+      "position": "jack@example.com",
+      "category": "",
+      "jobType": "",
+      "vacancy": "",
+      "experience": "1 yr",
+      "postedDate": "",
+      "lastDate": "",
+      "salaryFrom": "",
+      "salaryTo": "",
+      "city": "Georgia",
+      "state": "USA",
+      "skills": [
+        "Node js ",
+        "Express ",
+        "Mongo",
+        "REST API"
+      ],
+      "education": "16",
+      "description": "jjjjjjj",
+      "status": "Active",
+      "password": "qwerty",
+      "Name": "u",
+      "Phone": "0786848903",
+      "profilePic": "C:\\fakepath\\images.png",
+      "cv": "C:\\fakepath\\Mudassir_Saddiqui_CV (1).pdf",
+      "confirmPassword": "qwerty",
+      "id": 8
     }
   ]
 }

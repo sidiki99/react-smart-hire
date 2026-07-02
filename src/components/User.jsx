@@ -4,7 +4,7 @@ import styles from "./User.module.css";
 import { useAuth } from "./contracts/FakeAuthContext";
 
 function User() {
-  const { user, logout } = useAuth();
+  const {  logout } = useAuth();
   const navigate = useNavigate();
 
   function handleClick() {

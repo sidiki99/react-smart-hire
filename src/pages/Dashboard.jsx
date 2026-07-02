@@ -1,33 +1,41 @@
-import { useEffect, useState } from 'react';
-import styles from './Dashboard.module.css';
 
-export default function Dashboard({ users, Loading, }) {
-  const [countApplication,setCountApplication]=useState(0);
+import { useEffect, useState } from "react";
+import styles from "./Dashboard.module.css";
+
+export default function Dashboard({ Loading }) {
+  const [countApplication, setCountApplication] = useState(0);
+ 
+
+  const currentUser = JSON.parse(
+    localStorage.getItem("currentUser")
+  );
+
   useEffect(() => {
-      const storedApplications =
-        JSON.parse(localStorage.getItem("applications")) || [];
-  
-      
-      setCountApplication(storedApplications.length)
-    }, []);
+    const storedApplications =
+      JSON.parse(localStorage.getItem("applications")) || [];
+
+    setCountApplication(storedApplications.length);
+  }, []);
 
   if (Loading) {
     return <h2>Loading...</h2>;
   }
 
+  if (!currentUser) {
+    return <h2>No User Logged In</h2>;
+  }
+
   return (
     <div className={styles.container}>
-
       {/* LEFT SECTION */}
       <div className={styles.leftCol}>
-
         <div className={styles.statsGrid}>
-
           <div className={styles.statCard}>
             <div className={styles.statHeader}>
               <span className={styles.statValue}>342</span>
               <span className={styles.badge}>+0.5%</span>
             </div>
+
             <div className={styles.statLabel}>
               Interview Schedules
             </div>
@@ -35,8 +43,11 @@ export default function Dashboard({ users, Loading, }) {
 
           <div className={styles.statCard}>
             <div className={styles.statHeader}>
-              <span className={styles.statValue}>{countApplication}</span>
+              <span className={styles.statValue}>
+                {countApplication}
+              </span>
             </div>
+
             <div className={styles.statLabel}>
               Application Sent
             </div>
@@ -46,7 +57,9 @@ export default function Dashboard({ users, Loading, }) {
             <div className={styles.statHeader}>
               <span className={styles.statValue}>1,567k</span>
 
-              <span className={`${styles.badge} ${styles.badgeNegative}`}>
+              <span
+                className={`${styles.badge} ${styles.badgeNegative}`}
+              >
                 -2.0%
               </span>
             </div>
@@ -65,74 +78,68 @@ export default function Dashboard({ users, Loading, }) {
               Unread Messages
             </div>
           </div>
-
         </div>
       </div>
 
-
-
-
-    <div className={styles.p_container}>
-      <div className={styles.profileCard}>
-
-        {/* LEFT SIDE */}
-        {users.slice(0, 1).map((user) => (
-          <div key={user.id} className={styles.topSection}>
-
+      <div className={styles.p_container}>
+        <div className={styles.profileCard}>
+          {/* PROFILE */}
+          <div className={styles.topSection}>
             <img
-              src={user.image}
+              src={
+                currentUser.image ||
+                "https://i.pravatar.cc/48?u=499476"
+              }
               alt="profile"
               className={styles.avatar}
             />
 
             <div className={styles.info}>
-              <h2 className={styles.name}>{user.name}</h2>
-              <p className={styles.role}>{user.role}</p>
-              <p className={styles.location}>📍 {user.location} </p>
+              <h2 className={styles.name}>
+                {currentUser.name}
+              </h2>
+
+              <p className={styles.role}>
+                {currentUser.role}
+              </p>
+
+              <p className={styles.location}>
+                📍 {currentUser.location}
+              </p>
 
               <button className={styles.updateBtn}>
                 Update Profile
               </button>
             </div>
-
           </div>
-        ))}
 
-        {/* Skill SIDE */}
-        {users.slice(0, 1).map((user) => (
-          <div key={user.id} className={styles.skillsSection}>
-
-           
-
+          {/* SKILLS */}
+          <div className={styles.skillsSection}>
             <div className={styles.skillsList}>
-               <h3 className={styles.title}>Skills</h3>
-              {user.skills.map((skill, index) => (
-                <div key={index} className={styles.skillRow}>
-                  <span>{skill}</span>
-                  <span>{skill.value}%</span>
-                  
+              <h3 className={styles.title}>Skills</h3>
 
-                  <div className={styles.bar}>
-                    <div
-                      className={styles.fill}
-                      //style={{ width: `${skill.value}%` }}
-                       style={{ width: "70%" }}
-                    />
+              {currentUser.skills?.map(
+                (skill, index) => (
+                  <div
+                    key={index}
+                    className={styles.skillRow}
+                  >
+                    <span>{skill}</span>
+
+                    <div className={styles.bar}>
+                      <div
+                        className={styles.fill}
+                        style={{ width: "70%" }}
+                      />
+                    </div>
                   </div>
-                </div>
-              ))}
+                )
+              )}
             </div>
-
           </div>
-        ))}
-
+        </div>
       </div>
     </div>
- 
+  );
+}
 
-
-      
-      </div>
-   
-
-     )}

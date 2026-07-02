@@ -20,15 +20,15 @@ export default function Applications() {
         
         <div className={styles.statusButtons}>
           <button className={styles.active}>All Status</button>
-          <button>Pending</button>
+          {/* <button>Pending</button>
           <button>On-Hold</button>
-          <button>Candidate</button>
+          <button>Candidate</button> */}
         </div>
 
-        <select className={styles.sortSelect}>
+        {/* <select className={styles.sortSelect}>
           <option>Newest</option>
           <option>Oldest</option>
-        </select>
+        </select> */}
       </div>
 
       {/* TABLE */}

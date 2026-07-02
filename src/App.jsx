@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes,Navigate } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import AddJobs from "./pages/AddJobs"
 import Profile from "./pages/Profile";
@@ -6,12 +6,14 @@ import Logout from "./pages/Logout";
 import Login from "./pages/Login";
 import PageNotFound from "./pages/PageNotFound";
 import AppNav from "./components/AppNav";
-import styles from './App.css';
+import styles from './App.module.css';
 import Jobs from "./pages/Jobs";
 import { useEffect, useState } from "react";
 import ApplyJob from "./pages/ApplyJob";
 import Applications from "./pages/Applications";
 import { AuthProvider } from "./components/contracts/FakeAuthContext";
+import Signin from "./pages/Signin";
+import Signup from "./pages/Signup";
 
 
 
@@ -24,7 +26,17 @@ export default function App(){
   const [openPopup,setOpenPopup]= useState(false)
   const [selectedJob, setSelectedJob] = useState(null)
   const currentUser = users?.[0] || null;
-  
+    
+ 
+  function ProtectedRoute({ children }) {
+  const currentUser = localStorage.getItem("currentUser");
+
+  if (!currentUser) {
+    return <Navigate to="/signin" replace />;
+  }
+
+  return children;
+}
   
   useEffect(function(){
     async function fetchJobs(){
@@ -66,10 +78,13 @@ export default function App(){
   )}
     <Routes>
       <Route path="/" element={<AppNav />}>
-        <Route index element={<Dashboard  
+        <Route index element={
+          <ProtectedRoute>
+            <Dashboard  
         isLoading={isLoading}
         
-        users={users}/>} />
+        users={users}/>
+          </ProtectedRoute>} />
         <Route
           path="jobs"
           element={
@@ -85,6 +100,8 @@ export default function App(){
         <Route path="profile" element={<Profile />} />
         <Route path="logout" element={<Logout />} />
          <Route path="login" element={<Login />} />
+         <Route path ="signin" element ={<Signin />} />
+         <Route path = "signup" element={<Signup />} />
         <Route path="*" element={<PageNotFound />} />
         <Route path="applications" element={<Applications 
         
